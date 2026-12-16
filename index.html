@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aziyaa Subair | Data Analyst Portfolio</title>
+<meta name="description" content="Portfolio of Aziyaa Subair, Data Analyst in Doha, Qatar: Power BI, Python, SQL and automation projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1f3a5f;
+    --navy-dark: #152a45;
+    --accent: #2f6fdb;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1d2430;
+    --muted: #5b6573;
+    --border: #e3e7ed;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; background: var(--navy); z-index: 10; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .logo { color: #fff; font-weight: 700; font-size: 18px; }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav ul a { color: #d6e0ee; font-size: 15px; }
+  nav ul a:hover { color: #fff; text-decoration: none; }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #fff; padding: 72px 0 88px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; margin-bottom: 12px; }
+  .hero .role { font-size: 20px; color: #b9c9e0; margin-bottom: 20px; }
+  .hero p { max-width: 640px; color: #dbe4f0; font-size: 17px; margin-bottom: 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+  .btn-primary { background: #fff; color: var(--navy); }
+  .btn-outline { border: 1px solid #8fa6c6; color: #fff; }
+  .btn:hover { text-decoration: none; opacity: 0.9; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  section h2 { font-size: 28px; margin-bottom: 8px; }
+  .section-intro { color: var(--muted); margin-bottom: 32px; }
+
+  /* Projects */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .gallery { display: grid; gap: 4px; background: #e9edf3; border-bottom: 1px solid var(--border); height: 220px; }
+  .gallery img { width: 100%; height: 220px; cursor: zoom-in; display: block; background: #eef1f5; }
+  .gallery.cover img { object-fit: cover; object-position: top left; }
+  .gallery.contain img { object-fit: contain; }
+  .gallery img:hover { opacity: 0.92; }
+  .gallery-note { font-size: 12px; color: var(--muted); padding: 6px 20px 0; }
+  .lightbox { position: fixed; inset: 0; background: rgba(10, 18, 30, 0.88); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+  .card .placeholder { height: 190px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e8eef7, #d9e3f2); color: var(--navy); font-weight: 600; font-size: 18px; border-bottom: 1px solid var(--border); text-align: center; padding: 16px; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .card h3 { font-size: 18px; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge-done { background: #e3f4ea; color: #1d6b3f; }
+  .badge-progress { background: #fff3dc; color: #8a5a00; }
+  .badge-client { background: #e6eefc; color: #1f4fa3; }
+  .card .summary { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+  .card ul { padding-left: 18px; font-size: 14px; margin-bottom: 16px; }
+  .card li { margin-bottom: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag { font-size: 12px; background: #eef2f7; color: #344155; padding: 3px 9px; border-radius: 6px; }
+  .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; font-size: 14px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .skill-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .skill-box h4 { font-size: 15px; margin-bottom: 10px; color: var(--navy); }
+
+  /* About / Contact */
+  .about { background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about p { max-width: 760px; margin-bottom: 14px; }
+  .contact-list { display: flex; flex-wrap: wrap; gap: 14px; }
+  .contact-list a { background: var(--card); border: 1px solid var(--border); padding: 12px 18px; border-radius: 8px; font-weight: 600; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 0; }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 14px; }
+    nav ul a { font-size: 14px; }
+    .hero { padding: 48px 0 60px; }
+    .hero h1 { font-size: 32px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="logo">Aziyaa Subair</span>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Aziyaa Subair</h1>
+    <div class="role">Data Analyst · Python, SQL &amp; Power BI · Doha, Qatar</div>
+    <p>I turn messy business data into clear answers, and I build small tools that save people time. Computer Science graduate with hands-on projects in data cleaning, dashboards and automation.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-outline" href="https://github.com/Aziyaa-Subair" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/aziyaa-subair-" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="section-intro">Each project starts from a real business question. Click through for the code and documentation.</p>
+    <div class="grid" id="project-grid"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="section-intro">Tools I have used in the projects above.</p>
+    <div class="skills">
+      <div class="skill-box"><h4>Data analysis &amp; BI</h4><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query (M)</span><span class="tag">Excel</span><span class="tag">Looker Studio</span></div></div>
+      <div class="skill-box"><h4>Programming &amp; data</h4><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandas</span><span class="tag">NumPy</span></div></div>
+      <div class="skill-box"><h4>Apps &amp; automation</h4><div class="tags"><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">Tkinter</span><span class="tag">OCR</span><span class="tag">Playwright</span></div></div>
+      <div class="skill-box"><h4>Tools</h4><div class="tags"><span class="tag">Git &amp; GitHub</span><span class="tag">PyInstaller</span><span class="tag">Render</span><span class="tag">SharePoint</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="section-intro">&nbsp;</p>
+    <p>I'm a Computer Science graduate (B.Tech, 2024) based in Doha. I started in engineering at Tata Elxsi and in operations as an administrator, and I now focus on data analysis: cleaning real-world data, modelling it properly, and explaining what the numbers mean for the business.</p>
+    <p>I like problems where the first answer looks right but isn't. In my Power BI project, the headline cancellation rate was 3.65%, but a third of it came from two order-entry mistakes. Finding that kind of detail is what I enjoy most.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="section-intro">Open to data analyst, reporting and business analyst roles in Qatar or remote.</p>
+    <div class="contact-list">
+      <a href="mailto:aziyaasubair@gmail.com">aziyaasubair@gmail.com</a>
+      <a href="https://www.linkedin.com/in/aziyaa-subair-" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Aziyaa-Subair" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Aziyaa Subair</footer>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" alt=""></div>
+
+<script>
+/* =========================================================
+   YOUR PROJECTS: edit this list to add, change or remove projects.
+   To add a new project: copy one { ... } block, paste it after
+   the last one (put a comma between blocks), and change the text.
+
+   status:    "done", "progress" (shows "In progress") or "client"
+   images:    list of screenshots { src, alt }, or [] to show the title instead
+              src can be a web link or a file in the images/ folder
+   imageFit:  "cover" for wide screenshots (dashboards, desktop apps)
+              "contain" for tall phone screenshots
+   links:     any number of { label, url }, or [] for none
+   ========================================================= */
+const PROJECTS = [
+  {
+    title: "Trading Sales & Customer Dashboard",
+    status: "done",
+    images: [
+      { src: "https://raw.githubusercontent.com/Aziyaa-Subair/trading-sales-dashboard/main/images/01_sales_overview.png", alt: "Sales overview page" },
+      { src: "https://raw.githubusercontent.com/Aziyaa-Subair/trading-sales-dashboard/main/images/02_customers.png", alt: "Customers page" },
+      { src: "https://raw.githubusercontent.com/Aziyaa-Subair/trading-sales-dashboard/main/images/03_returns.png", alt: "Returns page" }
+    ],
+    imageFit: "cover",
+    summary: "A 3-page Power BI dashboard on 1M+ rows of real wholesale transactions, answering how sales are trending, which customers are slipping away, and what drives cancellations.",
+    points: [
+      "Cleaned and classified every transaction in Power Query (sales, cancellations, fees, stock adjustments)",
+      "Star-schema model with 16 DAX measures, including net revenue and customer recency",
+      "Found that a third of cancelled value came from two order-entry errors, so the real cancellation rate is ~2.4%, not 3.65%"
+    ],
+    tags: ["Power BI", "DAX", "Power Query", "Data modelling"],
+    links: [
+      { label: "GitHub repo →", url: "https://github.com/Aziyaa-Subair/trading-sales-dashboard" }
+    ]
+  },
+  {
+    title: "Qatar HS Code Checker",
+    status: "client",
+    images: [
+      { src: "images/hs-mobile-lookup.jpg", alt: "Mobile app: HS code lookup" },
+      { src: "images/hs-mobile-cbm.jpg", alt: "Mobile app: CBM calculator" }
+    ],
+    imageFit: "contain",
+    summary: "A tool built for a logistics salesperson to look up HS codes on Qatar's official e-Customs (Al-Nadeeb) portal, showing description, unit, duty rate and any other-agency (OGA) approvals, without using the website by hand.",
+    points: [
+      "Calls the portal's background REST API (reverse-engineered from the browser's Network tab) instead of driving a browser, so lookups are fast",
+      "Single and bulk lookups from a CSV/TXT list, CSV export, and a drill-down with the full classification and required-document checklist per agency",
+      "Scans PDFs, Excel, Word and photos (OCR) for HS codes, with a review screen and confidence level before anything is searched",
+      "CBM calculator with air volumetric and sea (LCL) chargeable weight; reads sizes pasted from a packing list",
+      "Windows desktop app packaged as a single .exe, plus a mobile web version (Flask) so the salesperson can check codes on a phone"
+    ],
+    tags: ["Python", "REST API", "Flask", "Tkinter", "OCR", "PyInstaller"],
+    links: [
+      /* Add your links here when ready, for example:
+         { label: "GitHub repo →", url: "https://github.com/Aziyaa-Subair/your-repo" } */
+    ]
+  }
+
+  /* Example for a future project (remove the slashes and stars to use it):
+  ,{
+    title: "Your next project",
+    status: "progress",
+    images: [],
+    imageFit: "cover",
+    summary: "One sentence: what business question does it answer?",
+    points: ["What you did", "What you found"],
+    tags: ["Python", "SQL"],
+    links: [{ label: "GitHub repo →", url: "https://github.com/Aziyaa-Subair/..." }]
+  }
+  */
+];
+
+const BADGES = {
+  done: { text: "Completed", cls: "badge-done" },
+  progress: { text: "In progress", cls: "badge-progress" },
+  client: { text: "Client project", cls: "badge-client" }
+};
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderProjects() {
+  const grid = document.getElementById("project-grid");
+  grid.innerHTML = PROJECTS.map(p => {
+    const badge = BADGES[p.status] || BADGES.done;
+    const imgs = p.images || [];
+    const fit = p.imageFit === "contain" ? "contain" : "cover";
+    const visual = imgs.length
+      ? `<div class="gallery ${fit}" style="grid-template-columns: repeat(${imgs.length}, 1fr)">
+           ${imgs.map(i => `<img src="${escapeHtml(i.src)}" alt="${escapeHtml(i.alt || p.title)}" title="${escapeHtml(i.alt || "")}" loading="lazy">`).join("")}
+         </div>
+         <div class="gallery-note">Click a screenshot to enlarge</div>`
+      : `<div class="placeholder">${escapeHtml(p.title)}</div>`;
+    const points = (p.points || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+    const tags = (p.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+    const links = (p.links || []).map(l =>
+      `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`).join("");
+    return `
+      <article class="card">
+        ${visual}
+        <div class="card-body">
+          <div class="card-top"><h3>${escapeHtml(p.title)}</h3><span class="badge ${badge.cls}">${badge.text}</span></div>
+          <p class="summary">${escapeHtml(p.summary)}</p>
+          ${points ? `<ul>${points}</ul>` : ""}
+          <div class="tags">${tags}</div>
+          ${links ? `<div class="links">${links}</div>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+
+  grid.querySelectorAll(".gallery img").forEach(img => {
+    img.addEventListener("click", () => {
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox-img").alt = img.alt;
+      document.getElementById("lightbox").classList.add("open");
+    });
+  });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+});
+
+renderProjects();
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
